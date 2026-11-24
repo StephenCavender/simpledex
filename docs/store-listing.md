@@ -105,11 +105,32 @@ Answer **None** or **No** to every question, including unrestricted web access (
 
 ### Screenshots
 
-Required size, from screenshot mode: iPhone 6.9" (1320 × 2868 or 1290 × 2796). A framing tool can export an iPhone 16 Pro's 1206 × 2622 captures at that size.
+Required sizes, from screenshot mode: iPhone 6.3" (1206 × 2622) and iPhone 6.9" (1290 × 2796; 6.5" is only needed without 6.9"). Checked against Apple's screenshot specifications in November 2026.
 
 The app is iPhone only (`supportsTablet` is off, as for 2.0.0), so no iPad screenshots are needed.
 
-The raw captures (iPhone 16 Pro, 1206 × 2622, dark theme, screenshot mode) are in `apps/mobile/store/screenshots/ios/raw/`, numbered in listing order: the Pokédex list; a name search for "char"; About with the theme picker and privacy note (third, so "no accounts, no ads, no tracking" shows early); the filter sheet with a Type and a Generation chosen; Charmander's detail screen; its stats and abilities; Eevee's Evolution Chain. `extra-filters-unselected.png` is a spare. Frame and caption them with a mockup tool, which exports the 6.9" size, and keep the exports in `apps/mobile/store/screenshots/ios/framed/`, under the same names. Retake a screen when its UI changes, or all of them if a store rejects the blurred artwork and screenshot mode switches to Type-coloured circles.
+The raw captures (iPhone 16 Pro, 1206 × 2622, dark theme, screenshot mode) are in `apps/mobile/store/screenshots/ios/raw/`, numbered in listing order: the Pokédex list; a name search for "char"; About with the theme picker and privacy note (third, so "no accounts, no ads, no tracking" shows early); the filter sheet with a Type and a Generation chosen; Charmander's detail screen; its stats and abilities; Eevee's Evolution Chain. `raw/spare/extra-filters-unselected.png` is a spare. Retake a screen when its UI changes, or all of them if a store rejects the blurred artwork and screenshot mode switches to Type-coloured circles.
+
+The framed exports in `apps/mobile/store/screenshots/ios/framed/` are made with [Open Screenshot Generator](https://github.com/dotnetdreamer/open-screenshot-generator) (`osg`), pinned to 1.0.11, from the `lingua-learn` template. `apps/mobile/store/osg/osg.config.json` sets the input and output folders and the two sizes; `apps/mobile/store/osg/project.json` is the design, with the captures embedded and the captions set. To re-render after retaking a capture, from `apps/mobile/store/`:
+
+```sh
+export OSG_CONFIG=$PWD/osg/osg.config.json
+npx open-screenshot-generator@1.0.11 fill --force --template template_lingua-learn  # only after retaking captures; resets captions
+npx open-screenshot-generator@1.0.11 render
+npx open-screenshot-generator@1.0.11 verify --strict
+```
+
+`fill --force` rebuilds the project from the template, so set the captions again afterwards (headline, then subtitle where the board has one):
+
+1. Every / species, one fast list
+2. Find any by / name or number; Results as you type
+3. No accounts. No ads. / No tracking.; Open it and start looking things up
+4. Filter by / Type and Generation
+5. Everything at a glance; Height, weight, habitat and more
+6. Base stats / and abilities; All six stats, charted
+7. Follow every / Evolution Chain
+
+The boards are named `list`, `search`, `about`, `filters`, `detail`, `stats-and-abilities` and `evolution-chain`, which names the exports. Edit captions in `project.json` (each text element's `content`), not with `osg edit`: in 1.0.11 `edit` reports success without applying the change and replaces the embedded captures with references it then loses. Paths in the config resolve from `osg/`, and `OSG_CONFIG` has to be absolute, because the CLI otherwise looks in `apps/mobile/`. Captions must not name Pokémon (see the rules at the top).
 
 ## Google Play (Play Console)
 

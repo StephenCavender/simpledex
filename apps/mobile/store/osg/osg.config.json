@@ -1,0 +1,10 @@
+{
+  "name": "SimpleDex",
+  "project": "project.json",
+  "out": "../screenshots/ios/framed",
+  "screenshots": "../screenshots/ios/raw",
+  "template": "auto",
+  "formats": ["ios-6-3", "ios-6-9"],
+  "store": "appstore",
+  "browser": "/usr/bin/chromium"
+}
