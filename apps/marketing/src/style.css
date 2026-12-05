@@ -85,6 +85,17 @@ body {
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+  align-items: center;
+}
+
+.app-store-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.app-store-badge {
+  height: 3.375rem;
+  width: auto;
 }
 
 .btn {
