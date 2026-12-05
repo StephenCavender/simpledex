@@ -20,7 +20,7 @@ The logo lives in `packages/brand/logo.svg`. Every app icon, splash image, and f
 
 ## Don'ts
 
-- No decorative elements, gradients, or heavy animation.
+- No decorative elements, gradients, or heavy animation. The two deliberate exceptions are the game-inspired Poké Ball loading cycle and the first-Pokémon-per-session encounter wipe. Their cycles are short; they never delay data or artwork that has arrived; the encounter can be skipped with a tap or click; and reduced motion makes the Poké Ball static and omits the encounter entirely.
 - No fonts besides Inter Variable.
 - Don't hide information behind hover.
 - Avoid deeply nested layouts.

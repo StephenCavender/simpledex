@@ -1,2 +1,67 @@
 @import "@simpledex/ui/globals.css";
 @import "@simpledex/tokens/theme.css";
+
+@keyframes poke-ball-throw {
+  0% {
+    transform: translate(-56px, -40px) rotate(-18deg);
+  }
+  22% {
+    transform: translate(0, 0) rotate(0);
+  }
+  30%,
+  46%,
+  62% {
+    transform: rotate(-18deg);
+  }
+  38%,
+  54%,
+  70% {
+    transform: rotate(18deg);
+  }
+  74% {
+    transform: rotate(0) scale(1);
+  }
+  78% {
+    transform: rotate(0) scale(0.9);
+  }
+  82%,
+  100% {
+    transform: rotate(0) scale(1);
+  }
+}
+
+.poke-ball-animated {
+  animation: poke-ball-throw 1.6s ease-in-out infinite;
+}
+
+@keyframes encounter-wipe {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes encounter-flash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.encounter-stripes {
+  animation:
+    encounter-wipe 0.4s ease-out both,
+    encounter-flash 0.24s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poke-ball-animated,
+  .encounter-stripes {
+    animation: none;
+  }
+}
