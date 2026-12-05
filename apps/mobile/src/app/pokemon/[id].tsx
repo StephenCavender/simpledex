@@ -4,8 +4,10 @@ import type { FunctionReturnType } from "convex/server";
 import { Stack, useLocalSearchParams } from "expo-router";
 import { ScrollView, Text, View } from "react-native";
 
+import { EncounterScene } from "@/components/encounter";
 import { Evolutions } from "@/components/evolutions";
 import { PokemonImage } from "@/components/pokemon-image";
+import { PokeBall } from "@/components/poke-ball";
 import { TypeBadge } from "@/components/type-badge";
 import { useCachedQuery, type CachedQuery } from "@/lib/use-cached-query";
 
@@ -33,11 +35,16 @@ export default function PokemonScreen(): React.JSX.Element {
   }
   if (pokemonQuery.status !== "loaded") {
     return (
-      <Message title={formatPokedexNumber(pokedexNumber)}>
-        {pokemonQuery.status === "offline"
-          ? "SimpleDex needs a connection to load this Pokémon"
-          : "Loading…"}
-      </Message>
+      <View className="flex-1 items-center bg-background py-12">
+        <Stack.Screen options={{ title: formatPokedexNumber(pokedexNumber) }} />
+        {pokemonQuery.status === "offline" ? (
+          <Text className="text-center text-base text-muted-foreground">
+            SimpleDex needs a connection to load this Pokémon
+          </Text>
+        ) : (
+          <PokeBall />
+        )}
+      </View>
     );
   }
   const pokemon = pokemonQuery.data;
@@ -46,88 +53,95 @@ export default function PokemonScreen(): React.JSX.Element {
   }
 
   return (
-    <ScrollView
-      className="flex-1 bg-background"
-      contentContainerClassName="gap-6 p-4"
-      contentInsetAdjustmentBehavior="automatic"
-    >
-      <Stack.Screen options={{ title: formatPokedexNumber(pokemon.id) }} />
-      <View className="items-center gap-2">
-        <Text className="text-sm text-muted-foreground">{formatPokedexNumber(pokemon.id)}</Text>
-        <Text accessibilityRole="header" className="text-4xl font-bold capitalize text-foreground">
-          {pokemon.name}
-        </Text>
-        <View className="flex-row gap-2">
-          {pokemon.types.map((type) => (
-            <TypeBadge key={type} type={type} />
-          ))}
-        </View>
-      </View>
-
-      <View testID="pokemon-artwork" className="items-center">
-        <PokemonImage
-          src={pokemon.artwork ?? pokemon.sprite}
-          name={pokemon.name}
-          size={ARTWORK_SIZE}
-        />
-      </View>
-
-      <View className="flex-row flex-wrap gap-3">
-        <Fact label="Height">{`${pokemon.height} m`}</Fact>
-        <Fact label="Weight">{`${pokemon.weight} kg`}</Fact>
-        <Fact label="Habitat" capitalize>
-          {speciesFact(species, "habitat")}
-        </Fact>
-        <Fact label="Color" capitalize>
-          {speciesFact(species, "color")}
-        </Fact>
-      </View>
-
-      {pokemon.abilities.length > 0 && (
-        <Section title="Abilities">
-          <View className="flex-row flex-wrap gap-2">
-            {pokemon.abilities.map((ability) => (
-              <View
-                key={ability.name}
-                className={`rounded-full px-3 py-1 ${ability.isHidden ? "bg-muted" : "bg-secondary"}`}
-              >
-                <Text
-                  className={`text-sm capitalize text-foreground ${ability.isHidden ? "italic" : ""}`}
-                >
-                  {`${formatSlug(ability.name)}${ability.isHidden ? " (hidden)" : ""}`}
-                </Text>
-              </View>
-            ))}
-          </View>
-        </Section>
-      )}
-
-      {pokemon.stats.length > 0 && (
-        <Section title="Base Stats">
-          <View className="gap-2">
-            {pokemon.stats.map((stat) => (
-              <Stat key={stat.name} name={formatStatName(stat.name)} value={stat.value} />
-            ))}
-          </View>
-        </Section>
-      )}
-
-      {evolutions.status !== "loaded" ? (
-        <Section title="Evolutions">
-          <Text className="text-sm text-muted-foreground">
-            {evolutions.status === "offline"
-              ? "Evolutions need a connection to load"
-              : "Loading evolutions…"}
+    <EncounterScene key={pokemon.id}>
+      <ScrollView
+        className="flex-1 bg-background"
+        contentContainerClassName="gap-6 p-4"
+        contentInsetAdjustmentBehavior="automatic"
+      >
+        <Stack.Screen options={{ title: formatPokedexNumber(pokemon.id) }} />
+        <View className="items-center gap-2">
+          <Text className="text-sm text-muted-foreground">{formatPokedexNumber(pokemon.id)}</Text>
+          <Text
+            accessibilityRole="header"
+            className="text-4xl font-bold capitalize text-foreground"
+          >
+            {pokemon.name}
           </Text>
-        </Section>
-      ) : (
-        evolutions.data && (
-          <Section title="Evolutions">
-            <Evolutions stages={evolutions.data} pokedexNumber={pokemon.id} />
+          <View className="flex-row gap-2">
+            {pokemon.types.map((type) => (
+              <TypeBadge key={type} type={type} />
+            ))}
+          </View>
+        </View>
+
+        <View testID="pokemon-artwork" className="items-center">
+          <PokemonImage
+            src={pokemon.artwork ?? pokemon.sprite}
+            name={pokemon.name}
+            size={ARTWORK_SIZE}
+          />
+        </View>
+
+        <View className="flex-row flex-wrap gap-3">
+          <Fact label="Height">{`${pokemon.height} m`}</Fact>
+          <Fact label="Weight">{`${pokemon.weight} kg`}</Fact>
+          <Fact label="Habitat" capitalize>
+            {speciesFact(species, "habitat")}
+          </Fact>
+          <Fact label="Color" capitalize>
+            {speciesFact(species, "color")}
+          </Fact>
+        </View>
+
+        {pokemon.abilities.length > 0 && (
+          <Section title="Abilities">
+            <View className="flex-row flex-wrap gap-2">
+              {pokemon.abilities.map((ability) => (
+                <View
+                  key={ability.name}
+                  className={`rounded-full px-3 py-1 ${ability.isHidden ? "bg-muted" : "bg-secondary"}`}
+                >
+                  <Text
+                    className={`text-sm capitalize text-foreground ${ability.isHidden ? "italic" : ""}`}
+                  >
+                    {`${formatSlug(ability.name)}${ability.isHidden ? " (hidden)" : ""}`}
+                  </Text>
+                </View>
+              ))}
+            </View>
           </Section>
-        )
-      )}
-    </ScrollView>
+        )}
+
+        {pokemon.stats.length > 0 && (
+          <Section title="Base Stats">
+            <View className="gap-2">
+              {pokemon.stats.map((stat) => (
+                <Stat key={stat.name} name={formatStatName(stat.name)} value={stat.value} />
+              ))}
+            </View>
+          </Section>
+        )}
+
+        {evolutions.status !== "loaded" ? (
+          <Section title="Evolutions">
+            {evolutions.status === "offline" ? (
+              <Text className="text-sm text-muted-foreground">
+                Evolutions need a connection to load
+              </Text>
+            ) : (
+              <PokeBall label="Loading evolutions" size={32} />
+            )}
+          </Section>
+        ) : (
+          evolutions.data && (
+            <Section title="Evolutions">
+              <Evolutions stages={evolutions.data} pokedexNumber={pokemon.id} />
+            </Section>
+          )
+        )}
+      </ScrollView>
+    </EncounterScene>
   );
 }
 

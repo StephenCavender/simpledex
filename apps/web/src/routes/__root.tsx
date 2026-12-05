@@ -3,6 +3,7 @@ import { HeadContent, Outlet, createRootRouteWithContext } from "@tanstack/react
 import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { ThemeProvider } from "@/components/theme-provider";
 
+import { EncounterProvider } from "@/components/encounter";
 import Header from "@/components/header";
 import "../index.css";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
@@ -37,19 +38,21 @@ function RootComponent() {
   return (
     <>
       <HeadContent />
-      <ThemeProvider
-        attribute="class"
-        defaultTheme="system"
-        disableTransitionOnChange
-        storageKey="vite-ui-theme"
-      >
-        <div className="grid grid-rows-[auto_1fr] h-svh">
-          <Header />
-          <Outlet />
-        </div>
-        <Toaster richColors />
-        <PWAInstallPrompt />
-      </ThemeProvider>
+      <EncounterProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          disableTransitionOnChange
+          storageKey="vite-ui-theme"
+        >
+          <div className="grid grid-rows-[auto_1fr] h-svh">
+            <Header />
+            <Outlet />
+          </div>
+          <Toaster richColors />
+          <PWAInstallPrompt />
+        </ThemeProvider>
+      </EncounterProvider>
       <TanStackRouterDevtools position="bottom-left" />
     </>
   );
