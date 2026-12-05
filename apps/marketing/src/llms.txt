@@ -24,6 +24,7 @@ SimpleDex is a web application for browsing the National Pokédex (Pokemon #1–
 ## Links
 
 - Web App: https://simpledex.cavender.dev
+- iOS app (App Store): https://apps.apple.com/us/app/simple-dex/id1570043348
 - Android app (APK, installed from GitHub Releases): /android
 - API: PokeAPI (https://pokeapi.co)
 - GitHub: https://github.com/StephenCavender/simpledex
