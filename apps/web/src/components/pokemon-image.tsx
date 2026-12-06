@@ -1,5 +1,6 @@
 import { Info } from "lucide-react";
-import { useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { EncounterArtworkContext } from "@/components/encounter-artwork-context";
 
 const SIZES = {
   xs: { box: "h-12 w-12", icon: "h-5 w-5" },
@@ -13,6 +14,8 @@ interface PokemonImageProps {
   name: string;
   size: keyof typeof SIZES;
   className?: string;
+  /** Settles the first-detail encounter when this is its primary artwork. */
+  isEncounterArtwork?: boolean;
 }
 
 /** A Pokémon's artwork or sprite, lazy-loaded, with a placeholder when missing or broken. */
@@ -21,9 +24,20 @@ export function PokemonImage(props: PokemonImageProps): React.ReactElement {
   return <LoadingImage key={props.src ?? ""} {...props} />;
 }
 
-function LoadingImage({ src, name, size, className = "" }: PokemonImageProps): React.ReactElement {
+function LoadingImage({
+  src,
+  name,
+  size,
+  className = "",
+  isEncounterArtwork = false,
+}: PokemonImageProps): React.ReactElement {
   const [failed, setFailed] = useState(false);
+  const settleEncounter = useContext(EncounterArtworkContext);
   const { box, icon } = SIZES[size];
+
+  useEffect(() => {
+    if (!src && isEncounterArtwork) settleEncounter?.();
+  }, [isEncounterArtwork, settleEncounter, src]);
 
   if (!src || failed) {
     return (
@@ -41,7 +55,13 @@ function LoadingImage({ src, name, size, className = "" }: PokemonImageProps): R
       src={src}
       alt={name}
       loading="lazy"
-      onError={() => setFailed(true)}
+      onLoad={() => {
+        if (isEncounterArtwork) settleEncounter?.();
+      }}
+      onError={() => {
+        setFailed(true);
+        if (isEncounterArtwork) settleEncounter?.();
+      }}
       className={`object-contain ${box} ${className}`}
     />
   );

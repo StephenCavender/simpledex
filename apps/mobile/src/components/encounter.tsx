@@ -1,5 +1,7 @@
+import { ENCOUNTER_FALLBACK_MS, EncounterSession } from "@simpledex/pokedex";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
+import { EncounterArtworkContext } from "@/components/encounter-artwork-context";
 import Animated, {
   cancelAnimation,
   useAnimatedStyle,
@@ -10,14 +12,13 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 
-const ENCOUNTER_DURATION = 1400;
 const STRIPES = Array.from({ length: 10 }, (_, index) => index);
 
-const EncounterContext = createContext<React.RefObject<boolean> | null>(null);
+const EncounterContext = createContext<React.RefObject<EncounterSession> | null>(null);
 
 /** Remembers the encounter for the lifetime of the app's root layout. */
 export function EncounterProvider({ children }: { children: React.ReactNode }): React.JSX.Element {
-  const encountered = useRef(false);
+  const encountered = useRef(new EncounterSession());
   return <EncounterContext.Provider value={encountered}>{children}</EncounterContext.Provider>;
 }
 
@@ -29,12 +30,12 @@ export function EncounterScene({ children }: { children: React.ReactNode }): Rea
   const encountered = useContext(EncounterContext);
   if (!encountered) throw new Error("EncounterScene must be inside EncounterProvider");
   const reducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(() => !encountered.current && !reducedMotion);
+  const [visible, setVisible] = useState(() => encountered.current.shouldPlay(reducedMotion));
   const wipe = useSharedValue(0);
   const flash = useSharedValue(1);
 
   useEffect(() => {
-    encountered.current = true;
+    encountered.current.markPlayed();
   }, [encountered]);
 
   useEffect(() => {
@@ -43,7 +44,7 @@ export function EncounterScene({ children }: { children: React.ReactNode }): Rea
 
   useEffect(() => {
     if (!visible) return;
-    const timeout = setTimeout(() => setVisible(false), ENCOUNTER_DURATION);
+    const timeout = setTimeout(() => setVisible(false), ENCOUNTER_FALLBACK_MS);
     return () => clearTimeout(timeout);
   }, [visible]);
 
@@ -67,7 +68,9 @@ export function EncounterScene({ children }: { children: React.ReactNode }): Rea
 
   return (
     <View className="flex-1">
-      {children}
+      <EncounterArtworkContext.Provider value={() => setVisible(false)}>
+        {children}
+      </EncounterArtworkContext.Provider>
       {visible && (
         <Pressable
           accessibilityRole="button"
