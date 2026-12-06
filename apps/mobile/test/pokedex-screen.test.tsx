@@ -221,7 +221,7 @@ describe("PokedexScreen", () => {
     expect(button).not.toHaveAccessibilityValue({ text: expect.any(String) });
   });
 
-  it("shows a Poké Ball while the query is loading", async () => {
+  it("shows a skeleton while the query is loading", async () => {
     mockUseCachedQuery.mockReturnValue({ status: "loading" });
 
     await render(<PokedexScreen />);

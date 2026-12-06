@@ -2,8 +2,8 @@ import { api } from "@simpledex/backend/convex/_generated/api";
 import { createFileRoute } from "@tanstack/react-router";
 import { GENERATIONS } from "@simpledex/backend/convex/generations";
 import { useQuery } from "convex/react";
+import { PokedexSkeleton } from "@/components/loading-skeleton";
 import { PokedexGrid } from "@/components/pokedex-grid";
-import { PokeBall } from "@/components/poke-ball";
 import { filterPokedex, type PokedexFilters } from "@simpledex/pokedex";
 import { Search } from "lucide-react";
 
@@ -97,9 +97,7 @@ function HomeComponent() {
       )}
 
       {!entries ? (
-        <div className="flex justify-center py-12">
-          <PokeBall />
-        </div>
+        <PokedexSkeleton />
       ) : entries.length === 0 ? (
         <div className="text-center py-12 text-muted-foreground">No Pokemon found</div>
       ) : (

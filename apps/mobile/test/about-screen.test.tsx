@@ -10,9 +10,9 @@ import { useCachedQuery } from "@/lib/use-cached-query";
 
 jest.mock("@/lib/use-cached-query", () => ({ useCachedQuery: jest.fn() }));
 // Expo Router installs an empty Reanimated fallback in this suite.
-jest.mock("@/components/poke-ball", () => {
+jest.mock("@/components/loading-skeleton", () => {
   const { View } = jest.requireActual<typeof import("react-native")>("react-native");
-  return { PokeBall: () => <View accessibilityLabel="Loading" /> };
+  return { PokedexSkeleton: () => <View accessibilityLabel="Loading" /> };
 });
 
 // Uniwind's bundler plugin compiles the stylesheet; Jest can't load it.

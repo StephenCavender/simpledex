@@ -9,17 +9,14 @@ import PokemonScreen from "@/app/pokemon/[id]";
 import { useCachedQuery, type CachedQuery } from "@/lib/use-cached-query";
 
 jest.mock("@/lib/use-cached-query", () => ({ useCachedQuery: jest.fn() }));
-// Expo Router installs an empty Reanimated fallback in this suite. The real
-// animation components are covered without that fallback in their own tests.
-jest.mock("@/components/poke-ball", () => {
+// Expo Router installs an empty Reanimated fallback in this suite.
+jest.mock("@/components/loading-skeleton", () => {
   const { View } = jest.requireActual<typeof import("react-native")>("react-native");
   return {
-    PokeBall: ({ label = "Loading" }: { label?: string }) => <View accessibilityLabel={label} />,
+    PokemonSkeleton: () => <View accessibilityLabel="Loading" />,
+    EvolutionsSkeleton: () => <View accessibilityLabel="Loading evolutions" />,
   };
 });
-jest.mock("@/components/encounter", () => ({
-  EncounterScene: ({ children }: { children: React.ReactNode }) => children,
-}));
 
 type Pokemon = NonNullable<FunctionReturnType<typeof api.pokemon.getById>>;
 type Species = NonNullable<FunctionReturnType<typeof api.pokemon.getSpecies>>;
@@ -273,7 +270,7 @@ describe("PokemonScreen", () => {
     expect(screen.queryByLabelText("Evolution chain")).not.toBeOnTheScreen();
   });
 
-  it("shows a Poké Ball while the Pokémon is loading", async () => {
+  it("shows a skeleton while the Pokémon is loading", async () => {
     answer = () => undefined;
 
     await renderApp("/pokemon/133");
@@ -299,7 +296,7 @@ describe("PokemonScreen", () => {
     expect(screen.getAllByText("Offline")).toHaveLength(2);
   });
 
-  it("shows a Poké Ball while the Evolution Chain is loading", async () => {
+  it("shows a skeleton while the Evolution Chain is loading", async () => {
     answer = (name, args) =>
       name === "pokemon:getEvolutions" ? undefined : defaultAnswer(name, args);
 

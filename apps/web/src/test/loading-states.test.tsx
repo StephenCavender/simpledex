@@ -4,7 +4,6 @@ import Loader from "@/components/loader";
 import {
   makePokemon,
   mockDetailQueries,
-  mockReducedMotion,
   mockUseQuery,
   renderPokedex,
   renderPokemonDetail,
@@ -15,18 +14,17 @@ vi.mock("convex/react", () => ({ useQuery: vi.fn() }));
 const POKEMON = makePokemon(133, "eevee");
 
 beforeEach(() => {
-  mockReducedMotion(false);
   mockUseQuery.mockReturnValue(undefined);
 });
 
 describe("loading states", () => {
-  it("uses a Poké Ball for route-level loading", () => {
+  it("uses a skeleton for route-level loading", () => {
     render(<Loader />);
 
     expect(screen.getByRole("status", { name: "Loading" })).toBeTruthy();
   });
 
-  it("shows a Poké Ball while the Evolution Chain loads", async () => {
+  it("shows a skeleton while the Evolution Chain loads", async () => {
     mockDetailQueries({ byId: () => POKEMON, evolutions: undefined });
     renderPokemonDetail();
 
@@ -34,14 +32,16 @@ describe("loading states", () => {
     expect(screen.queryByText("Loading evolutions...")).toBeNull();
   });
 
-  it("shows a Poké Ball while the Pokémon detail loads", async () => {
+  it("shows a skeleton while the Pokémon detail loads", async () => {
     renderPokemonDetail();
 
     expect(await screen.findByRole("status", { name: "Loading" })).toBeTruthy();
-    expect(document.querySelector(".animate-pulse")).toBeNull();
+    expect(screen.getByRole("status", { name: "Loading" }).className).toContain(
+      "motion-safe:animate-pulse",
+    );
   });
 
-  it("shows a Poké Ball while the Pokédex loads", async () => {
+  it("shows a skeleton while the Pokédex loads", async () => {
     renderPokedex();
 
     expect(await screen.findByRole("status", { name: "Loading" })).toBeTruthy();
