@@ -221,12 +221,13 @@ describe("PokedexScreen", () => {
     expect(button).not.toHaveAccessibilityValue({ text: expect.any(String) });
   });
 
-  it("shows a loading message while the query is loading", async () => {
+  it("shows a Poké Ball while the query is loading", async () => {
     mockUseCachedQuery.mockReturnValue({ status: "loading" });
 
     await render(<PokedexScreen />);
 
-    expect(screen.getByText("Loading…")).toBeOnTheScreen();
+    expect(screen.getByLabelText("Loading")).toBeOnTheScreen();
+    expect(screen.queryByText("Loading…")).not.toBeOnTheScreen();
   });
 
   describe("returns the list to the top", () => {
