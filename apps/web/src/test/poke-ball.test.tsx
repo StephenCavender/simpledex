@@ -1,22 +1,13 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it } from "vitest";
 import { PokeBall } from "@/components/poke-ball";
+import { mockReducedMotion } from "@/test/helpers";
 
-beforeEach(() => {
-  window.matchMedia = vi.fn().mockReturnValue({
-    matches: true,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  });
-});
+beforeEach(() => mockReducedMotion(true));
 
 describe("PokeBall", () => {
   it("animates when reduced motion is disabled", () => {
-    window.matchMedia = vi.fn().mockReturnValue({
-      matches: false,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    });
+    mockReducedMotion(false);
 
     render(<PokeBall />);
 

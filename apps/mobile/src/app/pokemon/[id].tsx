@@ -80,6 +80,7 @@ export default function PokemonScreen(): React.JSX.Element {
             src={pokemon.artwork ?? pokemon.sprite}
             name={pokemon.name}
             size={ARTWORK_SIZE}
+            isEncounterArtwork
           />
         </View>
 

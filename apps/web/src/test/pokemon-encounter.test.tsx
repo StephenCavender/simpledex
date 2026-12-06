@@ -1,89 +1,46 @@
-import type { api } from "@simpledex/backend/convex/_generated/api";
-import { fireEvent, render, screen } from "@testing-library/react";
-import {
-  createMemoryHistory,
-  createRootRoute,
-  createRoute,
-  createRouter,
-  Outlet,
-  RouterProvider,
-} from "@tanstack/react-router";
-import { useQuery } from "convex/react";
-import { getFunctionName, type FunctionReference, type FunctionReturnType } from "convex/server";
+import { fireEvent, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { EncounterProvider } from "@/components/encounter";
-import { Route as PokemonRoute } from "@/routes/pokemon.$id";
+import {
+  makePokemon,
+  mockDetailQueries,
+  mockReducedMotion,
+  renderPokemonDetail,
+  type Pokemon,
+} from "@/test/helpers";
 
 vi.mock("convex/react", () => ({ useQuery: vi.fn() }));
 
-type Pokemon = NonNullable<FunctionReturnType<typeof api.pokemon.getById>>;
-const mockUseQuery = vi.mocked(useQuery);
-const pokemon = (id: number, name: string): Pokemon => ({
-  _id: `pokemon-${id}` as Pokemon["_id"],
-  _creationTime: 0,
-  id,
-  name,
-  types: ["normal"],
-  sprite: `https://img/sprite/${id}.png`,
-  artwork: `https://img/artwork/${id}.png`,
-  height: 0.3,
-  weight: 6.5,
-  stats: [],
-  abilities: [],
-  speciesId: id,
-});
-const POKEMON = { 133: pokemon(133, "eevee"), 134: pokemon(134, "vaporeon") };
+const POKEMON: Record<number, Pokemon> = {
+  133: makePokemon(133, "eevee"),
+  134: makePokemon(134, "vaporeon"),
+};
 
 beforeEach(() => {
-  window.matchMedia = vi.fn().mockReturnValue({
-    matches: false,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  });
-  mockUseQuery.mockImplementation(((
-    query: FunctionReference<"query">,
-    args: Record<string, number>,
-  ) => {
-    switch (getFunctionName(query)) {
-      case "pokemon:getById":
-        if (args.id === 133) return POKEMON[133];
-        if (args.id === 134) return POKEMON[134];
-        return null;
-      case "pokemon:getSpecies":
-      case "pokemon:getEvolutions":
-        return null;
-      default:
-        throw new Error("Unexpected query");
-    }
-  }) as typeof useQuery);
+  mockReducedMotion(false);
+  mockDetailQueries({ byId: (id) => POKEMON[id] ?? null, evolutions: null });
 });
 
 describe("Pokémon encounter", () => {
-  it("plays on the first detail only and never delays artwork or data", async () => {
-    const rootRoute = createRootRoute({
-      component: () => (
-        <EncounterProvider>
-          <Outlet />
-        </EncounterProvider>
-      ),
-    });
-    const pokemonRoute = createRoute({
-      getParentRoute: () => rootRoute,
-      path: "/pokemon/$id",
-      component: PokemonRoute.options.component,
-    });
-    const router = createRouter({
-      routeTree: rootRoute.addChildren([pokemonRoute]),
-      history: createMemoryHistory({ initialEntries: ["/pokemon/133"] }),
-    });
-
-    render(<RouterProvider router={router} />);
+  it("reveals the Pokémon when its artwork fails", async () => {
+    renderPokemonDetail();
 
     expect(await screen.findByRole("heading", { name: "eevee" })).toBeTruthy();
-    expect(screen.getByRole("img", { name: "eevee" }).getAttribute("src")).toBe(
-      "https://img/artwork/133.png",
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Skip encounter" }));
+    fireEvent.error(screen.getByRole("img", { name: "eevee" }));
+
+    expect(screen.queryByRole("button", { name: "Skip encounter" })).toBeNull();
+    expect(screen.getByRole("img", { name: "eevee" })).toBeTruthy();
+  });
+
+  it("reveals loaded artwork on the first detail and plays only once", async () => {
+    renderPokemonDetail();
+
+    expect(await screen.findByRole("heading", { name: "eevee" })).toBeTruthy();
+    const artwork = screen.getByRole("img", { name: "eevee" });
+    expect(artwork.getAttribute("src")).toBe("https://img/artwork/133.png");
+    expect(screen.getByRole("button", { name: "Skip encounter" })).toBeTruthy();
+
+    fireEvent.load(artwork);
+
     expect(screen.queryByRole("button", { name: "Skip encounter" })).toBeNull();
 
     fireEvent.click(screen.getByRole("link", { name: "Next →" }));

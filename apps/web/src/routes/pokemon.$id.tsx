@@ -112,7 +112,12 @@ function PokemonDetail() {
           </div>
 
           <div className="mb-8 flex justify-center">
-            <PokemonImage src={pokemon.artwork ?? pokemon.sprite} name={pokemon.name} size="lg" />
+            <PokemonImage
+              src={pokemon.artwork ?? pokemon.sprite}
+              name={pokemon.name}
+              size="lg"
+              isEncounterArtwork
+            />
           </div>
 
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">

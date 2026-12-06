@@ -1,13 +1,13 @@
+import { ENCOUNTER_FALLBACK_MS, EncounterSession } from "@simpledex/pokedex";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { EncounterArtworkContext } from "@/components/encounter-artwork-context";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
-
-const ENCOUNTER_DURATION = 1400;
 const STRIPES = Array.from({ length: 10 }, (_, index) => index);
-const EncounterContext = createContext<React.RefObject<boolean> | null>(null);
+const EncounterContext = createContext<React.RefObject<EncounterSession> | null>(null);
 
 /** Remembers the encounter for the lifetime of the app's root route. */
 export function EncounterProvider({ children }: { children: React.ReactNode }): React.ReactElement {
-  const encountered = useRef(false);
+  const encountered = useRef(new EncounterSession());
   return <EncounterContext.Provider value={encountered}>{children}</EncounterContext.Provider>;
 }
 
@@ -16,10 +16,10 @@ export function EncounterScene({ children }: { children: React.ReactNode }): Rea
   const encountered = useContext(EncounterContext);
   if (!encountered) throw new Error("EncounterScene must be inside EncounterProvider");
   const reducedMotion = useReducedMotion();
-  const [visible, setVisible] = useState(() => !encountered.current && !reducedMotion);
+  const [visible, setVisible] = useState(() => encountered.current.shouldPlay(reducedMotion));
 
   useEffect(() => {
-    encountered.current = true;
+    encountered.current.markPlayed();
   }, [encountered]);
 
   useEffect(() => {
@@ -28,13 +28,15 @@ export function EncounterScene({ children }: { children: React.ReactNode }): Rea
 
   useEffect(() => {
     if (!visible) return;
-    const timeout = window.setTimeout(() => setVisible(false), ENCOUNTER_DURATION);
+    const timeout = window.setTimeout(() => setVisible(false), ENCOUNTER_FALLBACK_MS);
     return () => window.clearTimeout(timeout);
   }, [visible]);
 
   return (
     <>
-      {children}
+      <EncounterArtworkContext.Provider value={() => setVisible(false)}>
+        {children}
+      </EncounterArtworkContext.Provider>
       {visible && (
         <button
           type="button"

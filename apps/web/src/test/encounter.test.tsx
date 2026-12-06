@@ -1,14 +1,11 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { act, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { EncounterProvider, EncounterScene } from "@/components/encounter";
+import { mockReducedMotion } from "@/test/helpers";
 
-beforeEach(() => {
-  window.matchMedia = vi.fn().mockReturnValue({
-    matches: false,
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-  });
-});
+beforeEach(() => mockReducedMotion(false));
+
+afterEach(() => vi.useRealTimers());
 
 describe("EncounterScene", () => {
   it("plays once per session, can be skipped, and never delays content", () => {
@@ -40,12 +37,29 @@ describe("EncounterScene", () => {
     expect(screen.queryByRole("button", { name: "Skip encounter" })).toBeNull();
   });
 
+  it("reveals content after a bounded fallback when artwork never settles", () => {
+    vi.useFakeTimers();
+    render(
+      <EncounterProvider>
+        <EncounterScene>
+          <h1>eevee</h1>
+          <img src="https://img/slow.png" alt="eevee" />
+        </EncounterScene>
+      </EncounterProvider>,
+    );
+
+    expect(screen.getByRole("button", { name: "Skip encounter" })).toBeTruthy();
+    act(() => vi.advanceTimersByTime(1399));
+    expect(screen.getByRole("button", { name: "Skip encounter" })).toBeTruthy();
+
+    act(() => vi.advanceTimersByTime(1));
+
+    expect(screen.queryByRole("button", { name: "Skip encounter" })).toBeNull();
+    expect(screen.getByRole("img", { name: "eevee" })).toBeTruthy();
+  });
+
   it("doesn't play when reduced motion is enabled", () => {
-    window.matchMedia = vi.fn().mockReturnValue({
-      matches: true,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    });
+    mockReducedMotion(true);
 
     render(
       <EncounterProvider>
