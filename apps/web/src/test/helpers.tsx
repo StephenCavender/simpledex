@@ -11,7 +11,6 @@ import {
 import { useQuery } from "convex/react";
 import { getFunctionName, type FunctionReturnType } from "convex/server";
 import { vi } from "vitest";
-import { EncounterProvider } from "@/components/encounter";
 import { Route as PokedexRoute } from "@/routes/index";
 import { Route as PokemonRoute } from "@/routes/pokemon.$id";
 
@@ -36,19 +35,6 @@ export function makePokemon(id: number, name: string): Pokemon {
     abilities: [],
     speciesId: id,
   };
-}
-
-export function mockReducedMotion(reducedMotion: boolean): void {
-  window.matchMedia = vi.fn().mockReturnValue({
-    matches: reducedMotion,
-    media: "(prefers-reduced-motion: reduce)",
-    onchange: null,
-    addListener: vi.fn(),
-    removeListener: vi.fn(),
-    addEventListener: vi.fn(),
-    removeEventListener: vi.fn(),
-    dispatchEvent: vi.fn(() => true),
-  });
 }
 
 /** Maps the detail route's three queries to typed results; undefined means loading. */
@@ -77,13 +63,7 @@ export function mockDetailQueries({
 }
 
 export function renderPokemonDetail(id = 133): void {
-  const rootRoute = createRootRoute({
-    component: () => (
-      <EncounterProvider>
-        <Outlet />
-      </EncounterProvider>
-    ),
-  });
+  const rootRoute = createRootRoute({ component: () => <Outlet /> });
   const pokemonRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: "/pokemon/$id",

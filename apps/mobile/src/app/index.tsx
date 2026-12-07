@@ -10,8 +10,8 @@ import { useCSSVariable } from "uniwind";
 
 import { ClearAllButton } from "@/components/clear-all-button";
 import { FilterSheet, type TypeAndGenerationFilters } from "@/components/filter-sheet";
+import { PokedexSkeleton } from "@/components/loading-skeleton";
 import { PokedexList } from "@/components/pokedex-list";
-import { PokeBall } from "@/components/poke-ball";
 import { cssColor } from "@/lib/css-color";
 import { useCachedQuery } from "@/lib/use-cached-query";
 
@@ -79,14 +79,12 @@ export default function PokedexScreen(): React.JSX.Element {
               </View>
             }
           />
-        ) : (
+        ) : pokedex.status === "offline" ? (
           <View className="items-center py-12">
-            {pokedex.status === "offline" ? (
-              <Message>SimpleDex needs a connection to load the Pokédex</Message>
-            ) : (
-              <PokeBall />
-            )}
+            <Message>SimpleDex needs a connection to load the Pokédex</Message>
           </View>
+        ) : (
+          <PokedexSkeleton />
         )}
       </View>
       <FilterSheet

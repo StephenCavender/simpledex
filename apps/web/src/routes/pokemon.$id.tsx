@@ -3,10 +3,9 @@ import { MAX_POKEDEX_NUMBER } from "@simpledex/backend/convex/generations";
 import { formatPokedexNumber, formatSlug, formatStatName } from "@simpledex/pokedex";
 import { createFileRoute, Link, useCanGoBack, useRouter } from "@tanstack/react-router";
 import { useQuery } from "convex/react";
-import { EncounterScene } from "@/components/encounter";
 import { Evolutions } from "@/components/evolutions";
+import { EvolutionsSkeleton, PokemonSkeleton } from "@/components/loading-skeleton";
 import { PokemonImage } from "@/components/pokemon-image";
-import { PokeBall } from "@/components/poke-ball";
 import { TypeBadge } from "@/components/type-badge";
 import { ArrowLeft } from "lucide-react";
 
@@ -53,9 +52,7 @@ function PokemonDetail() {
     return (
       <div className="container mx-auto max-w-4xl px-4 py-6">
         <BackLink className="mb-4" />
-        <div className="flex justify-center py-12">
-          <PokeBall />
-        </div>
+        <PokemonSkeleton />
       </div>
     );
   }
@@ -72,124 +69,117 @@ function PokemonDetail() {
   }
 
   return (
-    <EncounterScene key={pokemon.id}>
-      <div className="container mx-auto max-w-4xl px-4 py-6">
-        <div className="flex items-center justify-between mb-4">
-          <BackLink />
-          <div className="flex gap-2">
-            {prevId && (
-              <Link
-                to="/pokemon/$id"
-                params={{ id: String(prevId) }}
-                replace
-                className="px-3 py-1 text-sm bg-muted rounded hover:bg-muted/80"
-              >
-                ← Prev
-              </Link>
-            )}
-            {nextId && (
-              <Link
-                to="/pokemon/$id"
-                params={{ id: String(nextId) }}
-                replace
-                className="px-3 py-1 text-sm bg-muted rounded hover:bg-muted/80"
-              >
-                Next →
-              </Link>
-            )}
-          </div>
-        </div>
-
-        <div className="rounded-lg border bg-card p-6">
-          <div className="mb-6 text-center">
-            <p className="mb-1 text-sm text-muted-foreground">{formatPokedexNumber(pokemon.id)}</p>
-            <h1 className="mb-4 text-4xl font-bold capitalize">{pokemon.name}</h1>
-            <div className="flex justify-center gap-2">
-              {pokemon.types.map((type) => (
-                <TypeBadge key={type} type={type} size="md" />
-              ))}
-            </div>
-          </div>
-
-          <div className="mb-8 flex justify-center">
-            <PokemonImage
-              src={pokemon.artwork ?? pokemon.sprite}
-              name={pokemon.name}
-              size="lg"
-              isEncounterArtwork
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            <div className="rounded-lg bg-muted p-4 text-center">
-              <p className="mb-1 text-xs text-muted-foreground">Height</p>
-              <p className="text-lg font-semibold">{pokemon.height} m</p>
-            </div>
-            <div className="rounded-lg bg-muted p-4 text-center">
-              <p className="mb-1 text-xs text-muted-foreground">Weight</p>
-              <p className="text-lg font-semibold">{pokemon.weight} kg</p>
-            </div>
-            <div className="rounded-lg bg-muted p-4 text-center">
-              <p className="mb-1 text-xs text-muted-foreground">Habitat</p>
-              <p className="text-lg font-semibold capitalize">{species?.habitat || "Unknown"}</p>
-            </div>
-            <div className="rounded-lg bg-muted p-4 text-center">
-              <p className="mb-1 text-xs text-muted-foreground">Color</p>
-              <p className="text-lg font-semibold capitalize">{species?.color || "Unknown"}</p>
-            </div>
-          </div>
-
-          {pokemon.abilities && pokemon.abilities.length > 0 && (
-            <div className="mt-6">
-              <h2 className="mb-3 text-lg font-semibold">Abilities</h2>
-              <div className="flex flex-wrap gap-2">
-                {pokemon.abilities.map((ability) => (
-                  <span
-                    key={ability.name}
-                    className={`rounded-full px-3 py-1 text-sm capitalize ${ability.isHidden ? "bg-muted italic" : "bg-secondary"}`}
-                  >
-                    {formatSlug(ability.name)}
-                    {ability.isHidden && " (hidden)"}
-                  </span>
-                ))}
-              </div>
-            </div>
+    <div className="container mx-auto max-w-4xl px-4 py-6">
+      <div className="flex items-center justify-between mb-4">
+        <BackLink />
+        <div className="flex gap-2">
+          {prevId && (
+            <Link
+              to="/pokemon/$id"
+              params={{ id: String(prevId) }}
+              replace
+              className="px-3 py-1 text-sm bg-muted rounded hover:bg-muted/80"
+            >
+              ← Prev
+            </Link>
           )}
-
-          {pokemon.stats && pokemon.stats.length > 0 && (
-            <div className="mt-6">
-              <h2 className="mb-3 text-lg font-semibold">Base Stats</h2>
-              <div className="space-y-2">
-                {pokemon.stats.map((stat) => (
-                  <div key={stat.name} className="flex items-center gap-2">
-                    <span className="w-24 text-xs capitalize text-muted-foreground">
-                      {formatStatName(stat.name)}
-                    </span>
-                    <div className="flex-1 rounded-full bg-muted p-0.5">
-                      <div
-                        className="h-2 rounded-full bg-primary"
-                        style={{ width: `${Math.min(stat.value, 100)}%` }}
-                      />
-                    </div>
-                    <span className="w-8 text-xs font-medium">{stat.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {evolutions !== null && (
-            <div className="mt-6">
-              <h2 className="text-lg font-semibold mb-3">Evolutions</h2>
-              {evolutions ? (
-                <Evolutions stages={evolutions} pokedexNumber={pokemonId} />
-              ) : (
-                <PokeBall label="Loading evolutions" size="sm" />
-              )}
-            </div>
+          {nextId && (
+            <Link
+              to="/pokemon/$id"
+              params={{ id: String(nextId) }}
+              replace
+              className="px-3 py-1 text-sm bg-muted rounded hover:bg-muted/80"
+            >
+              Next →
+            </Link>
           )}
         </div>
       </div>
-    </EncounterScene>
+
+      <div className="rounded-lg border bg-card p-6">
+        <div className="mb-6 text-center">
+          <p className="mb-1 text-sm text-muted-foreground">{formatPokedexNumber(pokemon.id)}</p>
+          <h1 className="mb-4 text-4xl font-bold capitalize">{pokemon.name}</h1>
+          <div className="flex justify-center gap-2">
+            {pokemon.types.map((type) => (
+              <TypeBadge key={type} type={type} size="md" />
+            ))}
+          </div>
+        </div>
+
+        <div className="mb-8 flex justify-center">
+          <PokemonImage src={pokemon.artwork ?? pokemon.sprite} name={pokemon.name} size="lg" />
+        </div>
+
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="rounded-lg bg-muted p-4 text-center">
+            <p className="mb-1 text-xs text-muted-foreground">Height</p>
+            <p className="text-lg font-semibold">{pokemon.height} m</p>
+          </div>
+          <div className="rounded-lg bg-muted p-4 text-center">
+            <p className="mb-1 text-xs text-muted-foreground">Weight</p>
+            <p className="text-lg font-semibold">{pokemon.weight} kg</p>
+          </div>
+          <div className="rounded-lg bg-muted p-4 text-center">
+            <p className="mb-1 text-xs text-muted-foreground">Habitat</p>
+            <p className="text-lg font-semibold capitalize">{species?.habitat || "Unknown"}</p>
+          </div>
+          <div className="rounded-lg bg-muted p-4 text-center">
+            <p className="mb-1 text-xs text-muted-foreground">Color</p>
+            <p className="text-lg font-semibold capitalize">{species?.color || "Unknown"}</p>
+          </div>
+        </div>
+
+        {pokemon.abilities && pokemon.abilities.length > 0 && (
+          <div className="mt-6">
+            <h2 className="mb-3 text-lg font-semibold">Abilities</h2>
+            <div className="flex flex-wrap gap-2">
+              {pokemon.abilities.map((ability) => (
+                <span
+                  key={ability.name}
+                  className={`rounded-full px-3 py-1 text-sm capitalize ${ability.isHidden ? "bg-muted italic" : "bg-secondary"}`}
+                >
+                  {formatSlug(ability.name)}
+                  {ability.isHidden && " (hidden)"}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {pokemon.stats && pokemon.stats.length > 0 && (
+          <div className="mt-6">
+            <h2 className="mb-3 text-lg font-semibold">Base Stats</h2>
+            <div className="space-y-2">
+              {pokemon.stats.map((stat) => (
+                <div key={stat.name} className="flex items-center gap-2">
+                  <span className="w-24 text-xs capitalize text-muted-foreground">
+                    {formatStatName(stat.name)}
+                  </span>
+                  <div className="flex-1 rounded-full bg-muted p-0.5">
+                    <div
+                      className="h-2 rounded-full bg-primary"
+                      style={{ width: `${Math.min(stat.value, 100)}%` }}
+                    />
+                  </div>
+                  <span className="w-8 text-xs font-medium">{stat.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {evolutions !== null && (
+          <div className="mt-6">
+            <h2 className="text-lg font-semibold mb-3">Evolutions</h2>
+            {evolutions ? (
+              <Evolutions stages={evolutions} pokedexNumber={pokemonId} />
+            ) : (
+              <EvolutionsSkeleton />
+            )}
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

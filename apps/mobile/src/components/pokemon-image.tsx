@@ -1,10 +1,9 @@
 import { Image } from "expo-image";
 import { Info } from "lucide-react-native";
-import { useContext, useEffect, useState } from "react";
+import { useState } from "react";
 import { View } from "react-native";
 import { withUniwind } from "uniwind";
 
-import { EncounterArtworkContext } from "@/components/encounter-artwork-context";
 import { isScreenshotMode } from "@/lib/screenshot-mode";
 
 const StyledInfo = withUniwind(Info);
@@ -14,8 +13,6 @@ interface PokemonImageProps {
   name: string;
   /** Width and height in points. */
   size: number;
-  /** Settles the first-detail encounter when this is its primary artwork. */
-  isEncounterArtwork?: boolean;
 }
 
 /**
@@ -27,26 +24,8 @@ export function PokemonImage(props: PokemonImageProps): React.JSX.Element {
   return <LoadingImage key={props.src ?? ""} {...props} />;
 }
 
-function LoadingImage({
-  src,
-  name,
-  size,
-  isEncounterArtwork = false,
-}: PokemonImageProps): React.JSX.Element {
+function LoadingImage({ src, name, size }: PokemonImageProps): React.JSX.Element {
   const [failed, setFailed] = useState(false);
-  const settleEncounter = useContext(EncounterArtworkContext);
-
-  useEffect(() => {
-    if (!src && isEncounterArtwork) settleEncounter?.();
-  }, [isEncounterArtwork, settleEncounter, src]);
-
-  const artworkLoaded = (): void => {
-    if (isEncounterArtwork) settleEncounter?.();
-  };
-  const artworkFailed = (): void => {
-    setFailed(true);
-    if (isEncounterArtwork) settleEncounter?.();
-  };
 
   if (!src || failed) {
     return (
@@ -62,15 +41,7 @@ function LoadingImage({
     );
   }
   if (isScreenshotMode()) {
-    return (
-      <BlurredImage
-        src={src}
-        name={name}
-        size={size}
-        onLoad={artworkLoaded}
-        onError={artworkFailed}
-      />
-    );
+    return <BlurredImage src={src} name={name} size={size} />;
   }
   return (
     <Image
@@ -80,8 +51,7 @@ function LoadingImage({
       cachePolicy="disk"
       contentFit="contain"
       transition={100}
-      onLoad={artworkLoaded}
-      onError={artworkFailed}
+      onError={() => setFailed(true)}
       style={{ width: size, height: size }}
     />
   );
@@ -100,14 +70,10 @@ function BlurredImage({
   src,
   name,
   size,
-  onLoad,
-  onError,
 }: {
   src: string;
   name: string;
   size: number;
-  onLoad: () => void;
-  onError: () => void;
 }): React.JSX.Element {
   const [sourceWidth, setSourceWidth] = useState<number>();
   return (
@@ -126,11 +92,7 @@ function BlurredImage({
         blurRadius={
           sourceWidth === undefined ? undefined : Math.round(sourceWidth * SCREENSHOT_BLUR_SHARE)
         }
-        onLoad={(event) => {
-          setSourceWidth(event.source.width);
-          onLoad();
-        }}
-        onError={onError}
+        onLoad={(event) => setSourceWidth(event.source.width)}
         style={{ width: size, height: size, opacity: sourceWidth === undefined ? 0 : 1 }}
       />
     </View>

@@ -1,4 +1,3 @@
-export { ENCOUNTER_FALLBACK_MS, EncounterSession } from "./encounter";
 export {
   evolutionLinks,
   type EvolutionLink,
