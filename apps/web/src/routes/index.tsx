@@ -104,7 +104,7 @@ function HomeComponent() {
           {isMissingNoSearch(filters.q ?? "") ? (
             <>
               <MissingNoImage />
-              <p>MissingNo is not in this Pokedex</p>
+              <p>MissingNo is not in this Pokédex</p>
             </>
           ) : (
             <p>No Pokemon found</p>

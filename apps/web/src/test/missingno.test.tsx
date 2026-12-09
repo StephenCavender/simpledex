@@ -68,41 +68,49 @@ describe("MissingNo states", () => {
 
 function renderRecoverableError(): () => void {
   let shouldThrow = true;
-  const rootRoute = createRootRoute({
-    component: () => <Outlet />,
+  renderTestRouter({
+    initialUrl: "/",
     errorComponent: RootRoute.options.errorComponent,
-  });
-  const brokenRoute = createRoute({
-    getParentRoute: () => rootRoute,
-    path: "/",
-    component: () => {
+    routeComponent: () => {
       if (shouldThrow) throw new Error("The Pokédex glitched");
       return <p>Recovered</p>;
     },
   });
-  const router = createRouter({
-    routeTree: rootRoute.addChildren([brokenRoute]),
-    history: createMemoryHistory({ initialEntries: ["/"] }),
-  });
-  render(<RouterProvider router={router} />);
   return () => {
     shouldThrow = false;
   };
 }
 
 function renderUnknownRoute(): void {
+  renderTestRouter({
+    initialUrl: "/bad-link",
+    notFoundComponent: RootRoute.options.notFoundComponent,
+    routeComponent: () => <p>Pokédex home</p>,
+  });
+}
+
+type TestRootOptions = Pick<typeof RootRoute.options, "errorComponent" | "notFoundComponent">;
+
+function renderTestRouter({
+  initialUrl,
+  routeComponent,
+  ...rootOptions
+}: TestRootOptions & {
+  initialUrl: string;
+  routeComponent: () => React.JSX.Element;
+}): void {
   const rootRoute = createRootRoute({
     component: () => <Outlet />,
-    notFoundComponent: RootRoute.options.notFoundComponent,
+    ...rootOptions,
   });
-  const homeRoute = createRoute({
+  const route = createRoute({
     getParentRoute: () => rootRoute,
     path: "/",
-    component: () => <p>Pokédex home</p>,
+    component: routeComponent,
   });
   const router = createRouter({
-    routeTree: rootRoute.addChildren([homeRoute]),
-    history: createMemoryHistory({ initialEntries: ["/bad-link"] }),
+    routeTree: rootRoute.addChildren([route]),
+    history: createMemoryHistory({ initialEntries: [initialUrl] }),
   });
   render(<RouterProvider router={router} />);
 }
