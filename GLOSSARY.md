@@ -36,6 +36,16 @@ _Avoid_: element, kind
 Copying Pokémon, Species, Evolution Chain, and Type data from PokeAPI into SimpleDex so the app never reads PokeAPI at request time.
 _Avoid_: ingest, import, fetch (for this process)
 
+### Release
+
+**OTA Update**:
+A JavaScript and asset release delivered to compatible installed app builds without creating a new native binary.
+_Avoid_: app update (when native compatibility or store distribution is unclear)
+
+**Store Release**:
+A native app binary uploaded to a store-managed testing destination. Store review, track promotion, and public rollout are separate decisions.
+_Avoid_: OTA Update, public release (unless a public rollout actually occurred)
+
 ### Tooling
 
 **Catalog**:

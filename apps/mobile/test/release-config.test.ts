@@ -27,6 +27,10 @@ describe("EAS Submit", () => {
       releaseStatus: "draft",
     });
   });
+
+  it("uses the Google service account assigned in EAS, not a local key file", () => {
+    expect(easJson.submit.production.android).not.toHaveProperty("serviceAccountKeyPath");
+  });
 });
 
 describe("iOS", () => {

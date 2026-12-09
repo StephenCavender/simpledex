@@ -67,7 +67,7 @@ The default GPU mode (`auto`) picks the `lavapipe` software renderer here, which
 
 ## Build profiles
 
-`eas.json` has three kinds of build: development (`development` for simulators and emulators, `development-device` for iPhones), `preview`, and `production`. Builds run on EAS when you start them from your machine; there's no CI.
+`eas.json` has three kinds of build: development (`development` for simulators and emulators, `development-device` for iPhones), `preview`, and `production`. Production releases run through EAS Workflows; development, preview, and sideload builds are still started from your machine.
 
 | Profile                             | For                                           | Convex deployment | Update channel |
 | ----------------------------------- | --------------------------------------------- | ----------------- | -------------- |
@@ -84,7 +84,49 @@ bunx eas-cli env:update --environment production --variable-name EXPO_PUBLIC_CON
 
 ## Releasing
 
-Run these from `apps/mobile`.
+Production OTA Updates and Store Releases use [`.eas/workflows/deploy-production.yml`](../../.eas/workflows/deploy-production.yml). Run workflow commands from the repository root. The manual build commands below run from `apps/mobile`.
+
+### Production OTA Update or Store Release
+
+Run [`scripts/setup-mobile-release.sh`](../../scripts/setup-mobile-release.sh) from the repository root for guided one-time setup. It does not push a branch or start a release. The stages are:
+
+1. Link this GitHub repository to the Expo project so pushes can start EAS Workflows.
+2. Grant the Expo GitHub App robot **Release Manager** access to the production environment and credentials.
+3. Verify the existing iOS build credentials and App Store Connect API key for Expo Submit. If either is missing, configure it with `bunx eas-cli credentials:configure-build -p ios -e production` or `bunx eas-cli credentials --platform ios` respectively. Do not regenerate working credentials or reauthenticate with Apple unnecessarily.
+4. Assign a Google Play service account key through `bunx eas-cli credentials --platform android`. The key stays in EAS; do not commit it or restore the old local `serviceAccountKeyPath` setting.
+5. Protect `release/mobile` from force pushes and deletion, and restrict pushes to authorized maintainers without requiring pull requests.
+
+Before pushing a release:
+
+- If the app needs new or changed backend functions, deploy the production Convex backend first. The mobile workflow never deploys Convex.
+- If a Store Release needs a new human-facing version, change `expo.version` in `app.json` deliberately. EAS auto-increments native build numbers; the workflow never chooses a semantic version.
+- Review [`docs/store-listing.md`](../../docs/store-listing.md), including store copy, privacy declarations, and the artwork-safe screenshot requirements. EAS Submit does not manage these.
+
+Release the current `master` commit:
+
+```sh
+git push origin master:release/mobile
+```
+
+The workflow first runs lint, repository builds, type checking, and tests. It then classifies Android and iOS independently:
+
+| A production store build matches the current native fingerprint and `expo.version` | Release action                                                 |
+| ---------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Yes                                                                                | Publish an OTA Update to the `production` channel              |
+| No                                                                                 | Build with the `production` profile and submit a Store Release |
+
+iOS Store Releases upload to **TestFlight**. Android Store Releases upload to **Play internal testing as a draft**. Neither submits an App Store review, promotes a Play track, or rolls out publicly; those remain manual store decisions. A platform receiving a new binary does not also receive a redundant OTA Update.
+
+An active release is never canceled by a newer push. Only the newest queued push runs next; intermediate queued pushes are superseded. For a transient failure, use **Re-run from failed jobs** in the EAS dashboard to reuse successful validation and builds. Start a new run for a new commit.
+
+To force a new Store Release despite a compatible existing build, run from a clean checkout at the intended release commit:
+
+```sh
+bunx eas-cli workflow:run .eas/workflows/deploy-production.yml -F force_android_store=true --non-interactive --wait
+bunx eas-cli workflow:run .eas/workflows/deploy-production.yml -F force_ios_store=true --non-interactive --wait
+```
+
+Manual workflow runs upload the local project source, so do not run them with uncommitted changes or from an unintended commit.
 
 ### Preview build
 
@@ -93,7 +135,9 @@ bunx eas-cli build --profile preview --platform android   # APK: install from th
 bunx eas-cli build --profile preview --platform ios       # needs an Apple Developer membership and registered devices (`eas device:create`)
 ```
 
-### Production build and store submission
+### Manual production build and store submission
+
+Use the workflow for normal releases. These commands remain available as a fallback:
 
 ```sh
 bunx eas-cli build --profile production --platform all
@@ -104,7 +148,7 @@ bunx eas-cli submit --profile production --platform android   # to Play internal
 Submission needs the store accounts (#15):
 
 - **iOS**: `submit.production.ios.ascAppId` in `eas.json` is the App Store Connect app's Apple ID (the number in its App Store Connect URL), so `eas submit` uploads to it without prompting. It's the earlier SimpleDex app's record, which 3.0.0 continues.
-- **Android**: Google Play only accepts API uploads once the app exists in the Play Console and one build has been uploaded by hand. Upload the first production `.aab` in the Play Console, then put a Google service account key with release permissions at `apps/mobile/google-service-account.json` (gitignored) for `eas submit`. Play only accepts draft releases until the app's first review is done, so `releaseStatus` in `eas.json` is `draft`; once the app is approved, change it to `completed` to roll out on submit.
+- **Android**: Google Play only accepts API uploads once the app exists in the Play Console and one build has been uploaded by hand. Upload the first production `.aab` in the Play Console before assigning the service account key in EAS. Play only accepts draft releases until the app's first review is done, so `releaseStatus` in `eas.json` is `draft`; change it only as a separate, deliberate store-release decision.
 
 ### Android sideload release (GitHub Releases)
 
@@ -133,7 +177,7 @@ It has no effect in `preview` or `production` builds. Restart Metro without the 
 
 ### JS-only fixes with EAS Update
 
-When a fix changes only JavaScript or assets, publish it as an update instead of a new build:
+Prefer `git push origin master:release/mobile`, which checks native compatibility first. For an emergency manual fix that changes only JavaScript or assets:
 
 ```sh
 bunx eas-cli update --channel production --environment production --message "Fix …"

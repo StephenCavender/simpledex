@@ -45,7 +45,9 @@ npx convex deploy
 
 ## Deploying Mobile
 
-The iOS and Android app builds on EAS, started by hand from the maintainer's machine. `preview` builds use the dev Convex deployment and `production` builds use prod. JS-only fixes ship through EAS Update. Commands and store submission: [apps/mobile/README.md](../apps/mobile/README.md#releasing).
+Push `master` to `release/mobile` to start the production EAS Workflow. After validation, each platform independently receives an OTA Update when a store build matches its native fingerprint and app version, or a new Store Release when one does not. iOS uploads to TestFlight; Android uploads to Play internal testing as a draft. Store review, promotion, and public rollout remain manual.
+
+The workflow never deploys Convex, so deploy any required production backend changes first. `preview` and sideload builds remain manual. Setup, forced releases, failure recovery, and manual fallback commands: [apps/mobile/README.md](../apps/mobile/README.md#releasing).
 
 ## Data Sync
 
