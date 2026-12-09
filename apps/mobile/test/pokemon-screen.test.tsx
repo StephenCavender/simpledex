@@ -315,10 +315,11 @@ describe("PokemonScreen", () => {
     expect(screen.getByText("Evolutions need a connection to load")).toBeOnTheScreen();
   });
 
-  it.each(["9999", "pikachu"])("says so when there is no Pokémon %s", async (id) => {
+  it.each(["9999", "pikachu"])("shows MissingNo when there is no Pokémon %s", async (id) => {
     await renderApp(`/pokemon/${id}`);
 
     expect(screen.getByText("Pokémon not found")).toBeOnTheScreen();
+    expect(screen.getByLabelText("MissingNo")).toBeOnTheScreen();
   });
 
   it("opens from a tapped Pokédex entry, and goes back to the list as it was", async () => {

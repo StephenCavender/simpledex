@@ -128,12 +128,16 @@ describe("PokedexScreen", () => {
     expect(screen.queryByText("charmander")).not.toBeOnTheScreen();
   });
 
-  it("says so when nothing matches the search", async () => {
+  it.each(["missingno", "  MiSsInGNo  "])("shows MissingNo for the search %j", async (q) => {
     await render(<PokedexScreen />);
 
-    await search("missingno");
+    await search(q);
 
-    expect(screen.getByText("No Pokémon found")).toBeOnTheScreen();
+    expect(screen.getByLabelText("MissingNo")).toBeOnTheScreen();
+    expect(screen.queryByText("No Pokémon found")).not.toBeOnTheScreen();
+
+    await fireEvent.press(screen.getByRole("button", { name: "Clear all" }));
+    expect(screen.getByText("pikachu")).toBeOnTheScreen();
   });
 
   it("filters by Type from the filter sheet", async () => {

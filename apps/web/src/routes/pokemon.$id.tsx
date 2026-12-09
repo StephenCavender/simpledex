@@ -5,6 +5,7 @@ import { createFileRoute, Link, useCanGoBack, useRouter } from "@tanstack/react-
 import { useQuery } from "convex/react";
 import { Evolutions } from "@/components/evolutions";
 import { EvolutionsSkeleton, PokemonSkeleton } from "@/components/loading-skeleton";
+import { MissingNoImage } from "@/components/missingno-image";
 import { PokemonImage } from "@/components/pokemon-image";
 import { TypeBadge } from "@/components/type-badge";
 import { ArrowLeft } from "lucide-react";
@@ -61,7 +62,8 @@ function PokemonDetail() {
     return (
       <div className="container mx-auto max-w-4xl px-4 py-6">
         <BackLink className="mb-4" />
-        <div className="text-center py-12">
+        <div className="flex flex-col items-center gap-4 py-12">
+          <MissingNoImage />
           <p className="text-muted-foreground">Pokemon not found</p>
         </div>
       </div>
