@@ -1,5 +1,5 @@
 import { api } from "@simpledex/backend/convex/_generated/api";
-import { filterPokedex, type PokedexEntry } from "@simpledex/pokedex";
+import { filterPokedex, isMissingNoSearch, type PokedexEntry } from "@simpledex/pokedex";
 import type { FlashListRef } from "@shopify/flash-list";
 import { Link, Stack } from "expo-router";
 import { Info, SlidersHorizontal } from "lucide-react-native";
@@ -11,6 +11,7 @@ import { useCSSVariable } from "uniwind";
 import { ClearAllButton } from "@/components/clear-all-button";
 import { FilterSheet, type TypeAndGenerationFilters } from "@/components/filter-sheet";
 import { PokedexSkeleton } from "@/components/loading-skeleton";
+import { MissingNoImage } from "@/components/missingno-image";
 import { PokedexList } from "@/components/pokedex-list";
 import { cssColor } from "@/lib/css-color";
 import { useCachedQuery } from "@/lib/use-cached-query";
@@ -74,7 +75,14 @@ export default function PokedexScreen(): React.JSX.Element {
             entries={entries}
             empty={
               <View className="items-center gap-4 py-12">
-                <Message>No Pokémon found</Message>
+                {isMissingNoSearch(q) ? (
+                  <>
+                    <MissingNoImage />
+                    <Message>MissingNo is not in this Pokédex</Message>
+                  </>
+                ) : (
+                  <Message>No Pokémon found</Message>
+                )}
                 <ClearAllButton onPress={clearAll} />
               </View>
             }

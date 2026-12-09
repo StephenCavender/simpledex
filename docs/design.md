@@ -21,7 +21,7 @@ The logo lives in `packages/brand/logo.svg`. Every app icon, splash image, and f
 
 ## Don'ts
 
-- No decorative elements, gradients, or heavy animation.
+- No decorative elements, gradients, or heavy animation. The only decorative exception is the static MissingNo glitch/easter egg in render-error, unknown-route, unknown-Pokémon, and exact `missingno` search states. The web sprite must use `image-rendering: pixelated` (no smoothing), with the equivalent on mobile if `expo-image` supports it. This exception does not allow heavy animation; the sprite stays static.
 - No fonts besides Inter Variable.
 - Don't hide information behind hover.
 - Avoid deeply nested layouts.
