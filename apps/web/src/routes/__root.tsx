@@ -1,4 +1,6 @@
+import { buttonVariants } from "@simpledex/ui/components/button";
 import { Toaster } from "@simpledex/ui/components/sonner";
+import { cn } from "@simpledex/ui/lib/utils";
 import {
   HeadContent,
   Link,
@@ -10,7 +12,7 @@ import { TanStackRouterDevtools } from "@tanstack/react-router-devtools";
 import { ThemeProvider } from "@/components/theme-provider";
 
 import Header from "@/components/header";
-import { MissingNoImage } from "@/components/missingno-image";
+import { MissingNoStateShell } from "@/components/missingno-state-shell";
 import "../index.css";
 import { PWAInstallPrompt } from "@/components/pwa-install-prompt";
 
@@ -42,37 +44,38 @@ export const Route = createRootRouteWithContext<RouterAppContext>()({
   }),
 });
 
+const stateActionClassName = cn(
+  buttonVariants(),
+  "h-auto rounded-lg px-5 py-3 text-base hover:bg-primary/80",
+);
+
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   const message = error instanceof Error ? error.message : String(error);
   return (
-    <main className="flex flex-col items-center justify-center gap-4 p-6 text-center">
-      <MissingNoImage />
-      <h1 className="text-2xl font-bold">Something went wrong</h1>
-      <p className="text-muted-foreground">
-        SimpleDex hit a glitch. You can try loading this page again.
-      </p>
-      <p className="text-destructive">{message}</p>
-      <button
-        type="button"
-        onClick={reset}
-        className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground"
-      >
-        Try again
-      </button>
-    </main>
+    <MissingNoStateShell
+      title="Something went wrong"
+      description="SimpleDex hit a glitch. You can try loading this page again."
+      errorMessage={message}
+      action={
+        <button type="button" onClick={reset} className={stateActionClassName}>
+          Try again
+        </button>
+      }
+    />
   );
 }
 
 function NotFoundComponent() {
   return (
-    <main className="flex flex-col items-center justify-center gap-4 p-6 text-center">
-      <MissingNoImage />
-      <h1 className="text-2xl font-bold">Page not found</h1>
-      <p className="text-muted-foreground">This link doesn't lead to a SimpleDex page.</p>
-      <Link to="/" className="rounded-lg bg-primary px-5 py-3 font-medium text-primary-foreground">
-        Back to Pokédex
-      </Link>
-    </main>
+    <MissingNoStateShell
+      title="Page not found"
+      description="This link doesn't lead to a SimpleDex page."
+      action={
+        <Link to="/" className={stateActionClassName}>
+          Back to Pokédex
+        </Link>
+      }
+    />
   );
 }
 

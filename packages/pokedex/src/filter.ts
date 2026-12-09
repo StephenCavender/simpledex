@@ -14,8 +14,8 @@ export interface PokedexFilters {
 const POKEDEX_NUMBER = /^#?(\d+)$/;
 
 /** Whether a search is exactly the MissingNo easter egg, ignoring case and surrounding spaces. */
-export function isMissingNoSearch(q: string): boolean {
-  return q.trim().toLowerCase() === "missingno";
+export function isMissingNoSearch(query: string): boolean {
+  return query.trim().toLowerCase() === "missingno";
 }
 
 function matchesSearch(entry: PokedexEntry, q: string): boolean {
