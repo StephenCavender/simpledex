@@ -77,16 +77,17 @@ export function renderPokemonDetail(id = 133): void {
   render(<RouterProvider router={router} />);
 }
 
-export function renderPokedex(): void {
+export function renderPokedex(initialUrl = "/"): void {
   const rootRoute = createRootRoute({ component: () => <Outlet /> });
   const pokedexRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: "/",
+    validateSearch: PokedexRoute.options.validateSearch,
     component: PokedexRoute.options.component,
   });
   const router = createRouter({
     routeTree: rootRoute.addChildren([pokedexRoute]),
-    history: createMemoryHistory({ initialEntries: ["/"] }),
+    history: createMemoryHistory({ initialEntries: [initialUrl] }),
   });
 
   render(<RouterProvider router={router} />);

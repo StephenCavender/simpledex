@@ -3,8 +3,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { GENERATIONS } from "@simpledex/backend/convex/generations";
 import { useQuery } from "convex/react";
 import { PokedexSkeleton } from "@/components/loading-skeleton";
+import { MissingNoImage } from "@/components/missingno-image";
 import { PokedexGrid } from "@/components/pokedex-grid";
-import { filterPokedex, type PokedexFilters } from "@simpledex/pokedex";
+import { filterPokedex, isMissingNoSearch, type PokedexFilters } from "@simpledex/pokedex";
 import { Search } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -99,7 +100,16 @@ function HomeComponent() {
       {!entries ? (
         <PokedexSkeleton />
       ) : entries.length === 0 ? (
-        <div className="text-center py-12 text-muted-foreground">No Pokemon found</div>
+        <div className="flex flex-col items-center gap-4 py-12 text-muted-foreground">
+          {isMissingNoSearch(filters.q ?? "") ? (
+            <>
+              <MissingNoImage />
+              <p>MissingNo is not in this Pokedex</p>
+            </>
+          ) : (
+            <p>No Pokemon found</p>
+          )}
+        </div>
       ) : (
         <PokedexGrid entries={entries} />
       )}

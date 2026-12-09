@@ -6,6 +6,7 @@ import { ScrollView, Text, View } from "react-native";
 
 import { Evolutions } from "@/components/evolutions";
 import { EvolutionsSkeleton, PokemonSkeleton } from "@/components/loading-skeleton";
+import { MissingNoImage } from "@/components/missingno-image";
 import { PokemonImage } from "@/components/pokemon-image";
 import { TypeBadge } from "@/components/type-badge";
 import { useCachedQuery, type CachedQuery } from "@/lib/use-cached-query";
@@ -156,8 +157,9 @@ function speciesFact(
 
 function Message({ title, children }: { title: string; children: string }): React.JSX.Element {
   return (
-    <View className="flex-1 bg-background py-12">
+    <View className="flex-1 items-center gap-4 bg-background py-12">
       <Stack.Screen options={{ title }} />
+      <MissingNoImage />
       <Text className="text-center text-base text-muted-foreground">{children}</Text>
     </View>
   );
