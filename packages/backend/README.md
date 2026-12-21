@@ -37,6 +37,15 @@ bun run prod logs                   # tail production logs
 
 `scripts/prod.sh` refuses any key that isn't a production key for `adept-labrador-868`.
 
+## Migration oracle
+
+The normalized production export, counts, hashes, behavior cases, and Linux evidence gaps are documented in [`docs/migration-oracle.md`](../../docs/migration-oracle.md). Re-export it through public read-only queries (no deploy key, mutation, or Sync):
+
+```bash
+bun run ./scripts/export-migration-oracle.ts
+bun run test -- migration-oracle.test.ts
+```
+
 ## Tests
 
 ```bash
