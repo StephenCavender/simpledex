@@ -22,7 +22,7 @@
     "@simpledex/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-router": "^1.171.0",
-    "@tanstack/react-virtual": "^3.14.34",
+    "@tanstack/react-virtual": "^3.15.3",
     "convex": "catalog:",
     "lucide-react": "catalog:",
     "next-themes": "catalog:",
@@ -42,7 +42,7 @@
     "@vitejs/plugin-react": "^6.3.1",
     "happy-dom": "^21.0.4",
     "typescript": "catalog:",
-    "vite": "^8.4.2",
+    "vite": "^8.4.4",
     "vitest": "catalog:"
   }
 }
