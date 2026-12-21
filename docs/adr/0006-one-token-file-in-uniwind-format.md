@@ -4,6 +4,8 @@ Status: accepted
 
 `@simpledex/tokens` is a single CSS file written in Uniwind's theming format: theme colours in `@layer theme { :root { @variant light {…} @variant dark {…} } }` and Type colours in `@theme static`. The web's Tailwind compiles the same file. Uniwind can't read the web's `:root` / `.dark` blocks, but plain Tailwind can read Uniwind's format if the web defines the two variants. So one hand-written file is enough, and nothing has to generate CSS for each platform (spike #5).
 
+This format and the rejection of a generator describe the current React web/Expo implementation. For the approved native target, [ADR-0008](0008-native-ios-and-android-clients.md) revises the no-generation conclusion: shared token values must generate the web CSS, Swift values for SwiftUI, and Kotlin values for Jetpack Compose. The existing Uniwind file remains valid for the current apps; this does not claim that the native generator or generated outputs already exist.
+
 ## Consequences
 
 - The web defines the variants before importing the file: `@custom-variant dark (&:is(.dark, .dark *))` and `@custom-variant light (&:is(:not(.dark)))`. They compile to `:root:is(…)`, so next-themes' `.dark` class on `<html>` still switches the theme. The old `&:is(.dark *)` didn't match `<html>` itself.
