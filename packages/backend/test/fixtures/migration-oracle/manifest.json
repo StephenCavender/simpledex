@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "evolutionChains": 540,
+    "focusedCases": 4,
+    "pokedexEntries": 1025,
+    "pokemon": 1025,
+    "species": 1025,
+    "types": 18
+  },
+  "files": {
+    "focused-cases.json": {
+      "bytes": 14913,
+      "sha256": "4d4932f6afd0125258dd3e582d62560a06e78c5c42ab872a5e952126c1da2d56"
+    },
+    "production.json": {
+      "bytes": 1730519,
+      "sha256": "0b33047f392db9c1ecefeae72e5ae04cfaa0eab23ac83f46e695832318d39252"
+    }
+  },
+  "formatVersion": 1,
+  "hashAlgorithm": "SHA-256"
+}

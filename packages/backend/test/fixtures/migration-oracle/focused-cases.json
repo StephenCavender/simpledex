@@ -1,0 +1,590 @@
+{
+  "absentEvolutionChainQuery": {
+    "evolutionChain": null,
+    "pokedexNumber": 1026,
+    "pokemon": null,
+    "species": null
+  },
+  "cases": [
+    {
+      "characteristic": "linear",
+      "evolutionChain": {
+        "id": 1,
+        "stages": [
+          {
+            "id": 1,
+            "name": "bulbasaur",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png"
+          },
+          {
+            "from": 1,
+            "id": 2,
+            "method": "Level 16",
+            "name": "ivysaur",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png"
+          },
+          {
+            "from": 2,
+            "id": 3,
+            "method": "Level 32",
+            "name": "venusaur",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png"
+          }
+        ]
+      },
+      "pokedexEntry": {
+        "generation": 1,
+        "id": 1,
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+        "name": "bulbasaur",
+        "types": [
+          "grass",
+          "poison"
+        ]
+      },
+      "pokedexNumber": 1,
+      "pokemon": {
+        "abilities": [
+          {
+            "isHidden": false,
+            "name": "overgrow"
+          },
+          {
+            "isHidden": true,
+            "name": "chlorophyll"
+          }
+        ],
+        "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+        "height": 0.7,
+        "id": 1,
+        "name": "bulbasaur",
+        "speciesId": 1,
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+        "stats": [
+          {
+            "name": "hp",
+            "value": 45
+          },
+          {
+            "name": "attack",
+            "value": 49
+          },
+          {
+            "name": "defense",
+            "value": 49
+          },
+          {
+            "name": "special-attack",
+            "value": 65
+          },
+          {
+            "name": "special-defense",
+            "value": 65
+          },
+          {
+            "name": "speed",
+            "value": 45
+          }
+        ],
+        "types": [
+          "grass",
+          "poison"
+        ],
+        "weight": 6.9
+      },
+      "species": {
+        "color": "green",
+        "evolutionChainId": 1,
+        "habitat": "grassland",
+        "id": 1,
+        "name": "bulbasaur"
+      },
+      "types": [
+        {
+          "damageRelations": {
+            "doubleDamageFrom": [
+              "ground",
+              "psychic"
+            ],
+            "doubleDamageTo": [
+              "grass",
+              "fairy"
+            ],
+            "halfDamageFrom": [
+              "fighting",
+              "poison",
+              "bug",
+              "grass",
+              "fairy"
+            ],
+            "halfDamageTo": [
+              "poison",
+              "ground",
+              "rock",
+              "ghost"
+            ],
+            "noDamageFrom": [],
+            "noDamageTo": [
+              "steel"
+            ]
+          },
+          "id": 4,
+          "name": "poison"
+        },
+        {
+          "damageRelations": {
+            "doubleDamageFrom": [
+              "flying",
+              "poison",
+              "bug",
+              "fire",
+              "ice"
+            ],
+            "doubleDamageTo": [
+              "ground",
+              "rock",
+              "water"
+            ],
+            "halfDamageFrom": [
+              "ground",
+              "water",
+              "grass",
+              "electric"
+            ],
+            "halfDamageTo": [
+              "flying",
+              "poison",
+              "bug",
+              "steel",
+              "fire",
+              "grass",
+              "dragon"
+            ],
+            "noDamageFrom": [],
+            "noDamageTo": []
+          },
+          "id": 12,
+          "name": "grass"
+        }
+      ]
+    },
+    {
+      "characteristic": "baby",
+      "evolutionChain": {
+        "id": 10,
+        "stages": [
+          {
+            "id": 172,
+            "name": "pichu",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/172.png"
+          },
+          {
+            "from": 172,
+            "id": 25,
+            "method": "High friendship",
+            "name": "pikachu",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png"
+          },
+          {
+            "from": 25,
+            "id": 26,
+            "method": "Use Thunder Stone",
+            "name": "raichu",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png"
+          }
+        ]
+      },
+      "pokedexEntry": {
+        "generation": 1,
+        "id": 25,
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+        "name": "pikachu",
+        "types": [
+          "electric"
+        ]
+      },
+      "pokedexNumber": 25,
+      "pokemon": {
+        "abilities": [
+          {
+            "isHidden": false,
+            "name": "static"
+          },
+          {
+            "isHidden": true,
+            "name": "lightning-rod"
+          }
+        ],
+        "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png",
+        "height": 0.4,
+        "id": 25,
+        "name": "pikachu",
+        "speciesId": 25,
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+        "stats": [
+          {
+            "name": "hp",
+            "value": 35
+          },
+          {
+            "name": "attack",
+            "value": 55
+          },
+          {
+            "name": "defense",
+            "value": 40
+          },
+          {
+            "name": "special-attack",
+            "value": 50
+          },
+          {
+            "name": "special-defense",
+            "value": 50
+          },
+          {
+            "name": "speed",
+            "value": 90
+          }
+        ],
+        "types": [
+          "electric"
+        ],
+        "weight": 6
+      },
+      "species": {
+        "color": "yellow",
+        "evolutionChainId": 10,
+        "habitat": "forest",
+        "id": 25,
+        "name": "pikachu"
+      },
+      "types": [
+        {
+          "damageRelations": {
+            "doubleDamageFrom": [
+              "ground"
+            ],
+            "doubleDamageTo": [
+              "flying",
+              "water"
+            ],
+            "halfDamageFrom": [
+              "flying",
+              "steel",
+              "electric"
+            ],
+            "halfDamageTo": [
+              "grass",
+              "electric",
+              "dragon"
+            ],
+            "noDamageFrom": [],
+            "noDamageTo": [
+              "ground"
+            ]
+          },
+          "id": 13,
+          "name": "electric"
+        }
+      ]
+    },
+    {
+      "characteristic": "branching",
+      "evolutionChain": {
+        "id": 67,
+        "stages": [
+          {
+            "id": 133,
+            "name": "eevee",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png"
+          },
+          {
+            "from": 133,
+            "id": 134,
+            "method": "Use Water Stone",
+            "name": "vaporeon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/134.png"
+          },
+          {
+            "from": 133,
+            "id": 135,
+            "method": "Use Thunder Stone",
+            "name": "jolteon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/135.png"
+          },
+          {
+            "from": 133,
+            "id": 136,
+            "method": "Use Fire Stone",
+            "name": "flareon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/136.png"
+          },
+          {
+            "from": 133,
+            "id": 196,
+            "method": "High friendship (day)",
+            "name": "espeon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/196.png"
+          },
+          {
+            "from": 133,
+            "id": 197,
+            "method": "High friendship (night)",
+            "name": "umbreon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/197.png"
+          },
+          {
+            "from": 133,
+            "id": 470,
+            "method": "Level up at Eterna Forest",
+            "name": "leafeon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/470.png"
+          },
+          {
+            "from": 133,
+            "id": 471,
+            "method": "Level up at Sinnoh Route 217",
+            "name": "glaceon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/471.png"
+          },
+          {
+            "from": 133,
+            "id": 700,
+            "method": "Level up knowing a Fairy move",
+            "name": "sylveon",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png"
+          }
+        ]
+      },
+      "pokedexEntry": {
+        "generation": 1,
+        "id": 133,
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
+        "name": "eevee",
+        "types": [
+          "normal"
+        ]
+      },
+      "pokedexNumber": 133,
+      "pokemon": {
+        "abilities": [
+          {
+            "isHidden": false,
+            "name": "run-away"
+          },
+          {
+            "isHidden": false,
+            "name": "adaptability"
+          },
+          {
+            "isHidden": true,
+            "name": "anticipation"
+          }
+        ],
+        "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/133.png",
+        "height": 0.3,
+        "id": 133,
+        "name": "eevee",
+        "speciesId": 133,
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png",
+        "stats": [
+          {
+            "name": "hp",
+            "value": 55
+          },
+          {
+            "name": "attack",
+            "value": 55
+          },
+          {
+            "name": "defense",
+            "value": 50
+          },
+          {
+            "name": "special-attack",
+            "value": 45
+          },
+          {
+            "name": "special-defense",
+            "value": 65
+          },
+          {
+            "name": "speed",
+            "value": 55
+          }
+        ],
+        "types": [
+          "normal"
+        ],
+        "weight": 6.5
+      },
+      "species": {
+        "color": "brown",
+        "evolutionChainId": 67,
+        "habitat": "urban",
+        "id": 133,
+        "name": "eevee"
+      },
+      "types": [
+        {
+          "damageRelations": {
+            "doubleDamageFrom": [
+              "fighting"
+            ],
+            "doubleDamageTo": [],
+            "halfDamageFrom": [],
+            "halfDamageTo": [
+              "rock",
+              "steel"
+            ],
+            "noDamageFrom": [
+              "ghost"
+            ],
+            "noDamageTo": [
+              "ghost"
+            ]
+          },
+          "id": 1,
+          "name": "normal"
+        }
+      ]
+    },
+    {
+      "characteristic": "single-stage",
+      "evolutionChain": {
+        "id": 549,
+        "stages": [
+          {
+            "id": 1025,
+            "name": "pecharunt",
+            "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1025.png"
+          }
+        ]
+      },
+      "pokedexEntry": {
+        "generation": 9,
+        "id": 1025,
+        "image": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1025.png",
+        "name": "pecharunt",
+        "types": [
+          "poison",
+          "ghost"
+        ]
+      },
+      "pokedexNumber": 1025,
+      "pokemon": {
+        "abilities": [
+          {
+            "isHidden": false,
+            "name": "poison-puppeteer"
+          }
+        ],
+        "artwork": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1025.png",
+        "height": 0.3,
+        "id": 1025,
+        "name": "pecharunt",
+        "speciesId": 1025,
+        "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1025.png",
+        "stats": [
+          {
+            "name": "hp",
+            "value": 88
+          },
+          {
+            "name": "attack",
+            "value": 88
+          },
+          {
+            "name": "defense",
+            "value": 160
+          },
+          {
+            "name": "special-attack",
+            "value": 88
+          },
+          {
+            "name": "special-defense",
+            "value": 88
+          },
+          {
+            "name": "speed",
+            "value": 88
+          }
+        ],
+        "types": [
+          "poison",
+          "ghost"
+        ],
+        "weight": 0.3
+      },
+      "species": {
+        "color": "purple",
+        "evolutionChainId": 549,
+        "id": 1025,
+        "name": "pecharunt"
+      },
+      "types": [
+        {
+          "damageRelations": {
+            "doubleDamageFrom": [
+              "ground",
+              "psychic"
+            ],
+            "doubleDamageTo": [
+              "grass",
+              "fairy"
+            ],
+            "halfDamageFrom": [
+              "fighting",
+              "poison",
+              "bug",
+              "grass",
+              "fairy"
+            ],
+            "halfDamageTo": [
+              "poison",
+              "ground",
+              "rock",
+              "ghost"
+            ],
+            "noDamageFrom": [],
+            "noDamageTo": [
+              "steel"
+            ]
+          },
+          "id": 4,
+          "name": "poison"
+        },
+        {
+          "damageRelations": {
+            "doubleDamageFrom": [
+              "ghost",
+              "dark"
+            ],
+            "doubleDamageTo": [
+              "ghost",
+              "psychic"
+            ],
+            "halfDamageFrom": [
+              "poison",
+              "bug"
+            ],
+            "halfDamageTo": [
+              "dark"
+            ],
+            "noDamageFrom": [
+              "normal",
+              "fighting"
+            ],
+            "noDamageTo": [
+              "normal"
+            ]
+          },
+          "id": 8,
+          "name": "ghost"
+        }
+      ]
+    }
+  ]
+}
