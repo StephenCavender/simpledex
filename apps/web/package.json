@@ -21,8 +21,8 @@
     "@simpledex/tokens": "workspace:*",
     "@simpledex/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
-    "@tanstack/react-router": "^1.171.0",
-    "@tanstack/react-virtual": "^3.14.34",
+    "@tanstack/react-router": "^1.172.1",
+    "@tanstack/react-virtual": "^3.15.4",
     "convex": "catalog:",
     "lucide-react": "catalog:",
     "next-themes": "catalog:",
@@ -31,18 +31,18 @@
     "vite-plugin-pwa": "^2.0.0"
   },
   "devDependencies": {
-    "@tanstack/react-router-devtools": "^1.167.5",
-    "@tanstack/router-plugin": "^1.170.1",
+    "@tanstack/react-router-devtools": "^1.167.7",
+    "@tanstack/router-plugin": "^1.170.3",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "@vite-pwa/assets-generator": "^2.0.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "happy-dom": "^21.0.4",
     "typescript": "catalog:",
-    "vite": "^8.4.2",
+    "vite": "^8.4.6",
     "vitest": "catalog:"
   }
 }
